@@ -55,13 +55,13 @@ body{
 .hero h1 span{display:block}
 .h-the{font-family:"Pacifico",cursive;text-transform:none;color:var(--blush);
   font-size:clamp(1.7rem,8vw,3.8rem);transform:rotate(-5deg);margin:0 0 -0.18em .12em;position:relative;z-index:3}
-.h-claims{font-family:"Anton",Impact,sans-serif;letter-spacing:.01em;color:var(--cream);
-  font-size:clamp(4.6rem,30vw,19rem);text-shadow:.045em .045em 0 var(--blush-hot),.09em .09em 0 var(--ink)}
+.h-claims{font-family:"Anton",Impact,sans-serif;letter-spacing:0;color:var(--cream);
+  font-size:clamp(3.2rem,22.8vw,16.5rem);text-shadow:.045em .045em 0 var(--blush-hot),.09em .09em 0 var(--ink)}
 .h-cross{font-family:"Pacifico",cursive;text-transform:none;color:var(--gold);
   font-size:clamp(2.6rem,13.5vw,7rem);line-height:.9;transform:rotate(-4deg);
   margin:-.2em 0 -.12em 40%;position:relative;z-index:3;text-shadow:3px 3px 0 var(--ink)}
-.h-examiner{font-family:"Anton",Impact,sans-serif;letter-spacing:.015em;
-  font-size:clamp(3.4rem,21.5vw,13.6rem);color:transparent;
+.h-examiner{font-family:"Anton",Impact,sans-serif;letter-spacing:0;
+  font-size:clamp(2.3rem,16.8vw,12rem);color:transparent;
   -webkit-text-stroke:3px var(--cream);text-shadow:.05em .05em 0 rgba(255,125,156,.85)}
 @supports not (-webkit-text-stroke:1px black){.h-examiner{color:var(--blush)}}
 
