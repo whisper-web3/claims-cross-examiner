@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claims Cross-Examiner — an AI agent that checks Solana token claims against live CoinGecko data</title>
+<meta name="description" content="Pick a claim about a Solana token. The agent fetches the real numbers from CoinGecko, cross-examines the claim, and returns a verdict with receipts: VERIFIED, CONTRADICTED, or UNVERIFIABLE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Long Tail Hackathon · AI Agents track · CoinGecko API × Solana</p>
+    <h1>The Claims<br>Cross&#8209;Examiner</h1>
+    <p class="lede">People make claims about tokens every day — <em>“huge volume”, “billion-dollar
+      market cap”, “up this week”.</em> This agent puts each claim on the stand: it plans the checks,
+      fetches the real numbers from the <strong>live CoinGecko API</strong>, cross-examines claim
+      against data, and returns a verdict — <strong>with receipts</strong>.</p>
+    <div class="verdict-legend">
+      <span class="stamp stamp-verified">Verified</span>
+      <span class="stamp stamp-contradicted">Contradicted</span>
+      <span class="stamp stamp-unverifiable">Unverifiable</span>
+    </div>
+    <p class="honesty-note">No cached answers, no made-up numbers. If the data can’t be fetched,
+      the verdict is <strong>Unverifiable</strong> — never a guess.</p>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="agent-panel">
+    <h2>The agent at work</h2>
+    <ol class="steps" id="steps">
+      <li data-step="plan"><span class="step-dot"></span><div><strong>1 · Plan</strong><small>Break the claim into a checkable question: which coin, which metric, which threshold.</small></div></li>
+      <li data-step="fetch"><span class="step-dot"></span><div><strong>2 · Fetch</strong><small>Pull live market data from the CoinGecko public API, and the token’s onchain supply from Solana mainnet.</small></div></li>
+      <li data-step="compare"><span class="step-dot"></span><div><strong>3 · Cross-examine</strong><small>Hold the claim up against the live value, line by line.</small></div></li>
+      <li data-step="verdict"><span class="step-dot"></span><div><strong>4 · Verdict</strong><small>Deliver the ruling with a receipt: claim, live value, source, timestamp.</small></div></li>
+    </ol>
+    <p class="agent-status" id="agent-status">The agent is idle. Put a claim on the stand below.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Claims on the docket</h2>
+      <button class="btn btn-primary" id="run-all" type="button">Cross-examine all claims</button>
+    </div>
+    <p class="panel-sub">Real claims people make about Solana-ecosystem tokens. Every verdict below is
+      computed <em>live</em> when you press the button — the same claim can pass today and fail tomorrow.</p>
+    <div class="claim-grid" id="claim-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Put your own claim on the stand</h2>
+    <p class="panel-sub">Enter any CoinGecko coin id (for example <code>solana</code>,
+      <code>jupiter-exchange-solana</code>, <code>bonk</code>, <code>pyth-network</code>),
+      pick a metric and a threshold, and the agent will check it live.</p>
+    <form id="custom-form" class="custom-form">
+      <label>Coin id
+        <input type="text" id="f-coin" required placeholder="e.g. solana" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Metric
+        <select id="f-metric"></select>
+      </label>
+      <label>Comparison
+        <select id="f-comparator">
+          <option value="gt">greater than</option>
+          <option value="gte">at least</option>
+          <option value="lt">less than</option>
+          <option value="lte">at most</option>
+        </select>
+      </label>
+      <label>Threshold
+        <input type="number" id="f-threshold" required step="any" placeholder="e.g. 1000000000">
+      </label>
+      <button class="btn btn-primary" type="submit">Cross-examine</button>
+    </form>
+    <div id="custom-result"></div>
+  </section>
+
+  <section class="panel about">
+    <h2>How it works</h2>
+    <p>The agent is a small multi-step reasoner that runs entirely in your browser.
+      It <strong>plans</strong> which CoinGecko endpoint answers the claim,
+      <strong>fetches</strong> live market data (<code>GET /coins/markets</code>),
+      <strong>compares</strong> the claim against the returned values, and
+      <strong>explains</strong> its verdict in plain language with a full receipt.
+      Data comes from the CoinGecko public API; verdicts are decided by the data, not by the agent’s opinion.
+      When the API rate-limits, a coin is unknown, or a metric is missing, the agent says so and
+      rules the claim <strong>Unverifiable</strong>.</p>
+    <p>Every receipt for SOL, JUP, BONK or PYTH also carries an <strong>onchain check</strong>:
+      the token’s supply read live from <strong>Solana mainnet</strong> (JSON-RPC
+      <code>getTokenSupply</code> for the SPL mints, <code>getSupply</code> for native SOL),
+      with the slot it was read at. If Solana RPC is unreachable, the receipt says so plainly
+      and the CoinGecko verdict still stands.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the Long Tail Hackathon (Superteam Earn × CoinGecko) — AI Agents track.
+    Data: CoinGecko public API and Solana mainnet RPC, fetched live in your browser. Not financial advice.</p>
+  <p class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+</footer>
+
+<script src="verdict.js"></script>
+<script src="solana.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
