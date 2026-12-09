@@ -74,7 +74,7 @@ h1, h2 {
 }
 .kicker::before { content: "❀ "; color: var(--gold-soft); letter-spacing: 0; }
 .hero h1 {
-  font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.0; margin: 0 0 20px;
+  font-size: clamp(2.15rem, 11vw, 4.5rem); line-height: 1.02; overflow-wrap: break-word; hyphens: auto; margin: 0 0 20px;
   font-weight: 900; text-wrap: balance;
 }
 .lede { font-size: 1.13rem; line-height: 1.6; max-width: 640px; color: #f6e3e1; margin: 0 0 26px; }
@@ -209,6 +209,8 @@ footer .attribution a:hover { color: var(--oxblood); }
   .panel { padding: 20px; }
   .hero { padding: 44px 20px 38px; }
   .hero-inner::after { font-size: 150px; right: -14px; top: -34px; }
+  .lede { font-size: 1rem; line-height: 1.55; }
+  .kicker { font-size: 0.66rem; letter-spacing: 0.13em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
