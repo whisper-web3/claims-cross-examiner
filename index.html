@@ -7,31 +7,47 @@
 <meta name="description" content="Pick a claim about a Solana token. The agent fetches the real numbers from CoinGecko, cross-examines the claim, and returns a verdict with receipts: VERIFIED, CONTRADICTED, or UNVERIFIABLE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Pacifico&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Live data ✦ No guessing ✦ Receipts or it didn’t happen ✦ CoinGecko × Solana ✦ Claims on trial ✦&nbsp;</span>
+    <span>Live data ✦ No guessing ✦ Receipts or it didn’t happen ✦ CoinGecko × Solana ✦ Claims on trial ✦&nbsp;</span>
+  </div>
+</div>
+
 <header class="hero">
+  <!-- hibiscus doodle -->
+  <svg class="doodle doodle-flower" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M100 100 C60 70 45 25 78 12 C108 0 118 55 100 100Z"/><path d="M100 100 C135 62 182 55 190 88 C197 118 140 122 100 100Z"/><path d="M100 100 C142 128 150 176 118 188 C90 198 82 140 100 100Z"/><path d="M100 100 C62 132 18 128 12 96 C7 66 64 66 100 100Z"/><path d="M100 100 C72 58 82 14 108 22 C132 30 118 78 100 100Z"/><path d="M100 100 C122 76 148 62 168 66"/><circle cx="172" cy="66" r="6" fill="currentColor"/><circle cx="100" cy="100" r="8" fill="currentColor" stroke="none"/></g></svg>
+  <svg class="doodle doodle-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L60 38 L98 50 L60 62 L50 98 L40 62 L2 50 L40 38Z" fill="currentColor"/></svg>
+  <svg class="doodle doodle-star doodle-star-2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L60 38 L98 50 L60 62 L50 98 L40 62 L2 50 L40 38Z" fill="currentColor"/></svg>
+
   <div class="hero-inner">
-    <p class="kicker">Long Tail Hackathon · AI Agents track · CoinGecko API × Solana</p>
-    <h1>The Claims<br>Cross&#8209;Examiner</h1>
-    <p class="lede">People make claims about tokens every day — <em>“huge volume”, “billion-dollar
-      market cap”, “up this week”.</em> This agent puts each claim on the stand: it plans the checks,
-      fetches the real numbers from the <strong>live CoinGecko API</strong>, cross-examines claim
-      against data, and returns a verdict — <strong>with receipts</strong>.</p>
+    <p class="kicker">Long Tail · AI Agents · CoinGecko × Solana</p>
+    <h1 aria-label="The Claims Cross-Examiner">
+      <span class="h-the">the</span>
+      <span class="h-claims">CLAIMS</span>
+      <span class="h-cross">cross—</span>
+      <span class="h-examiner">EXAMINER</span>
+    </h1>
+    <div class="sticker" aria-hidden="true">No receipts?<br><strong>No mercy.</strong></div>
+    <p class="lede">Token claims talk big. This agent checks them <strong>live</strong> — real CoinGecko numbers, Solana supply, verdict with receipts.</p>
+    <a class="cta" href="#docket">Put a claim on the stand <span aria-hidden="true">↓</span></a>
     <div class="verdict-legend">
       <span class="stamp stamp-verified">Verified</span>
       <span class="stamp stamp-contradicted">Contradicted</span>
       <span class="stamp stamp-unverifiable">Unverifiable</span>
     </div>
-    <p class="honesty-note">No cached answers, no made-up numbers. If the data can’t be fetched,
-      the verdict is <strong>Unverifiable</strong> — never a guess.</p>
+    <p class="honesty-note">Can’t fetch it? <strong>Unverifiable.</strong> Never a guess.</p>
   </div>
 </header>
 
 <main>
-  <section class="panel" id="agent-panel">
-    <h2>The agent at work</h2>
+  <section class="panel panel-agent" id="agent-panel">
+    <h2>The agent <span class="script">at work</span></h2>
     <ol class="steps" id="steps">
       <li data-step="plan"><span class="step-dot"></span><div><strong>1 · Plan</strong><small>Break the claim into a checkable question: which coin, which metric, which threshold.</small></div></li>
       <li data-step="fetch"><span class="step-dot"></span><div><strong>2 · Fetch</strong><small>Pull live market data from the CoinGecko public API, and the token’s onchain supply from Solana mainnet.</small></div></li>
@@ -41,18 +57,17 @@
     <p class="agent-status" id="agent-status">The agent is idle. Put a claim on the stand below.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel panel-docket" id="docket">
     <div class="panel-head">
-      <h2>Claims on the docket</h2>
-      <button class="btn btn-primary" id="run-all" type="button">Cross-examine all claims</button>
+      <h2>Claims on<br>the <span class="script">docket</span></h2>
+      <button class="btn btn-primary" id="run-all" type="button">Cross-examine all claims →</button>
     </div>
-    <p class="panel-sub">Real claims people make about Solana-ecosystem tokens. Every verdict below is
-      computed <em>live</em> when you press the button — the same claim can pass today and fail tomorrow.</p>
+    <p class="panel-sub">Real claims people make about Solana-ecosystem tokens. Every verdict is computed <em>live</em> when you press the button — the same claim can pass today and fail tomorrow.</p>
     <div class="claim-grid" id="claim-grid"></div>
   </section>
 
-  <section class="panel">
-    <h2>Put your own claim on the stand</h2>
+  <section class="panel panel-custom">
+    <h2>Your claim.<br><span class="script">On the stand.</span></h2>
     <p class="panel-sub">Enter any CoinGecko coin id (for example <code>solana</code>,
       <code>jupiter-exchange-solana</code>, <code>bonk</code>, <code>pyth-network</code>),
       pick a metric and a threshold, and the agent will check it live.</p>
@@ -74,13 +89,13 @@
       <label>Threshold
         <input type="number" id="f-threshold" required step="any" placeholder="e.g. 1000000000">
       </label>
-      <button class="btn btn-primary" type="submit">Cross-examine</button>
+      <button class="btn btn-primary" type="submit">Cross-examine →</button>
     </form>
     <div id="custom-result"></div>
   </section>
 
   <section class="panel about">
-    <h2>How it works</h2>
+    <h2>How it <span class="script">works</span></h2>
     <p>The agent is a small multi-step reasoner that runs entirely in your browser.
       It <strong>plans</strong> which CoinGecko endpoint answers the claim,
       <strong>fetches</strong> live market data (<code>GET /coins/markets</code>),
@@ -97,7 +112,15 @@
   </section>
 </main>
 
+<div class="ticker ticker-bottom" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Verified ✦ Contradicted ✦ Unverifiable ✦ The data decides ✦&nbsp;</span>
+    <span>Verified ✦ Contradicted ✦ Unverifiable ✦ The data decides ✦&nbsp;</span>
+  </div>
+</div>
+
 <footer>
+  <p class="footer-big">court adjourned <span aria-hidden="true">❀</span></p>
   <p>Built for the Long Tail Hackathon (Superteam Earn × CoinGecko) — AI Agents track.
     Data: CoinGecko public API and Solana mainnet RPC, fetched live in your browser. Not financial advice.</p>
   <p class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
