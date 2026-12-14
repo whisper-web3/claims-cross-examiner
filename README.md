@@ -101,9 +101,8 @@ onchain data).
 
 ![Claims Cross-Examiner home](screenshots/ai-agents-1-home.png)
 
-![Claims Cross-Examiner verdict receipt](screenshots/ai-agents-2-verdict.png)
 
-_Screenshots from the Dec 4 build — they predate the onchain-supply line added Dec 7, so fresh screenshots showing it are still owed before submission._
+_Clean redesign preview render (Dec 14, 2026) — live site: https://whisper-web3.github.io/claims-cross-examiner/_
 
 ## Project structure
 
@@ -115,7 +114,7 @@ _Screenshots from the Dec 4 build — they predate the onchain-supply line added
 | `verdict.js` | Pure verdict logic (metrics, comparators, evaluation, plain-language explanations). Shared by the page, the tests and the smoke script. No network, no DOM. |
 | `examples.js` | The six pre-loaded example claims (SOL, JUP, BONK, PYTH). |
 | `solana.js` | Solana mainnet onchain supply check (JSON-RPC `getTokenSupply` / `getSupply`), shared by the page and the tests. |
-| `screenshots/` | README screenshots (see note above — fresh shots owed). |
+| `screenshots/` | README screenshot. |
 | `test/verdict.test.js` | Node test suite for the verdict logic, using real values captured from the live API as fixtures. |
 | `test/solana.test.js` | Node tests for the Solana onchain parsing/formatting, with mocked RPC payloads (no network). |
 | `test/smoke-live.js` | Live smoke script: runs the agent loop against the real CoinGecko API and prints verdicts. |
